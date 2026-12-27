@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.36;
+
+import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import {ERC20Permit} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Permit.sol";
+
+/// @title Stand-in for USDC on local and test networks. Anyone can mint.
+contract MockUSDC is ERC20, ERC20Permit {
+    constructor() ERC20("Mock USDC", "mUSDC") ERC20Permit("Mock USDC") {}
+
+    /// @notice Matches the real token.
+    function decimals() public pure override returns (uint8) {
+        return 6;
+    }
+
+    /// @notice USDC exposes its EIP-712 version this way, and the web app reads it to build permits.
+    function version() external pure returns (string memory) {
+        return "1";
+    }
+
+    /// @notice Test faucet.
+    function mint(address to, uint256 amount) external {
+        _mint(to, amount);
+    }
+}

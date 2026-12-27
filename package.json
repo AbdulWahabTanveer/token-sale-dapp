@@ -1,0 +1,32 @@
+{
+  "name": "token-sale-dapp",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "contracts",
+    "web"
+  ],
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.3",
+    "prettier": "3.10.3",
+    "prettier-plugin-solidity": "2.5.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0"
+  },
+  "scripts": {
+    "compile": "npm run compile -w contracts",
+    "demo": "npm run compile && node scripts/demo.mjs",
+    "test": "npm run compile && npm run test -w contracts && npm run test -w web",
+    "test:e2e": "npm run test:e2e -w web",
+    "build": "npm run compile && npm run build -w web",
+    "typecheck": "npm run compile && npm run typecheck -w contracts && npm run typecheck -w web",
+    "lint": "eslint . && prettier --check ."
+  }
+}

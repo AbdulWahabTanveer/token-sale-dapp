@@ -1,0 +1,11 @@
+package-lock.json
+contracts/artifacts
+contracts/cache
+contracts/coverage
+web/.next
+web/next-env.d.ts
+web/src/abi.ts
+web/public/deployment.json
+web/test-results
+web/playwright-report
+*.md

@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.local
+*.tsbuildinfo
+
+contracts/artifacts/
+contracts/cache/
+contracts/coverage/
+contracts/types/
+
+web/.next/
+web/next-env.d.ts
+web/test-results/
+web/playwright-report/
+
+# written by scripts
+web/src/abi.ts
+web/public/deployment.json
