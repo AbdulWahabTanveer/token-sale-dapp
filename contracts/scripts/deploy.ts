@@ -2,7 +2,7 @@
 //   npx hardhat run scripts/deploy.ts --network localhost
 //   USDC_ADDRESS=0x... npx hardhat run scripts/deploy.ts --network sepolia
 // On the local chain it also makes a few purchases, so the sale doesn't start empty.
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 import { StandardMerkleTree } from "@openzeppelin/merkle-tree";
 import { network } from "hardhat";
@@ -65,8 +65,11 @@ const allowlist = [...tree.entries()].map(([i, [address, cap]]) => ({
   cap: cap.toString(),
   proof: tree.getProof(i),
 }));
+// git doesn't keep the empty folder, so a fresh clone has no web/public.
+const publicDir = new URL("../../web/public/", import.meta.url);
+await mkdir(publicDir, { recursive: true });
 await writeFile(
-  new URL("../../web/public/deployment.json", import.meta.url),
+  new URL("deployment.json", publicDir),
   JSON.stringify(
     {
       chainId: await publicClient.getChainId(),
