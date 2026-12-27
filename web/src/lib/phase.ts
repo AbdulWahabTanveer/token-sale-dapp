@@ -17,6 +17,10 @@ export type Terms = {
 export type Phase =
   "unfunded" | "upcoming" | "private" | "between" | "public" | "ended" | "successful" | "failed";
 
+/// No more purchases can come in, whether or not anyone has settled yet.
+export const isOver = (phase: Phase) =>
+  phase === "ended" || phase === "successful" || phase === "failed";
+
 /// `now` is chain time in seconds. "ended" means over but not finalized.
 export function phaseOf(
   terms: Terms,

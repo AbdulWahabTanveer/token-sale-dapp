@@ -10,10 +10,12 @@ const top = 24;
 export function VestingChart({
   terms,
   now,
+  softCapMet,
   failed,
 }: {
   terms: Terms;
   now: number;
+  softCapMet: boolean;
   failed: boolean;
 }) {
   const { publicEnd, cliff, vesting } = terms;
@@ -68,7 +70,7 @@ export function VestingChart({
       <figcaption id="vesting-caption">
         {failed
           ? "The sale missed its soft cap, so no tokens will be released."
-          : `If the soft cap is met, nothing unlocks until ${when(publicEnd + cliff)}. That day ${Math.round(atCliff * 100)}% unlocks at once, and the rest follows evenly until ${when(publicEnd + vesting)}.`}
+          : `${softCapMet ? "Nothing" : "If the soft cap is met, nothing"} unlocks until ${when(publicEnd + cliff)}. That day ${Math.round(atCliff * 100)}% unlocks at once, and the rest follows evenly until ${when(publicEnd + vesting)}.`}
       </figcaption>
     </figure>
   );

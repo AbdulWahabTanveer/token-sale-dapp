@@ -35,6 +35,9 @@ test("a listed buyer pays with one signature and one transaction", async ({ page
   await expect(tokens(page).getByTestId("bought")).toHaveText("31,250 HTD");
   await expect(page.getByTestId("raised")).toHaveText("120,100");
   await expect(page.getByTestId("left")).toHaveText("0 USDC");
+  await expect(panel(page)).toContainText("You have used your whole limit for this round.");
+  await expect(panel(page).getByLabel("You pay, in USDC")).toBeHidden();
+  await expect(panel(page).getByRole("button", { name: "Buy HTD" })).toBeHidden();
 });
 
 test("a cap is explained before paying, and when the contract is the one to refuse", async ({
@@ -94,8 +97,10 @@ test("after a successful sale the buyer claims on schedule and the owner withdra
   page,
 }) => {
   await openWith(page, accounts.listed);
+  await expect(tokens(page).locator("figcaption")).toContainText("If the soft cap is met");
   await pay(page, "2500");
   await expect(page.getByTestId("raised")).toHaveText("120,100");
+  await expect(tokens(page).locator("figcaption")).toContainText(/^Nothing unlocks until/);
 
   await jump(page, "Sale ends");
   await tokens(page).getByRole("button", { name: "Settle the sale" }).click();
@@ -120,6 +125,8 @@ test("after a successful sale the buyer claims on schedule and the owner withdra
 
   await openWith(await page.context().newPage(), accounts.owner, { path: "/admin" });
   const admin = page.context().pages()[1]!;
+  await expect(admin.getByText("Settled, soft cap met")).toBeVisible();
+  await expect(admin.getByRole("button", { name: "Pause buying" })).toBeDisabled();
   await admin.getByRole("button", { name: "Withdraw 120,100 USDC" }).click();
   await expect(admin.getByRole("status")).toContainText("Withdraw USDC: confirmed");
   expect(await balance("usdc", accounts.owner)).toBe(parseUnits("120100", 6));

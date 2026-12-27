@@ -21,7 +21,12 @@ export function Position({ sale }: { sale: Sale }) {
           <Holdings sale={sale} />
         </NetworkGate>
       </div>
-      <VestingChart terms={sale.terms} now={sale.now} failed={sale.phase === "failed"} />
+      <VestingChart
+        terms={sale.terms}
+        now={sale.now}
+        softCapMet={sale.totalRaised >= sale.terms.softCap}
+        failed={sale.phase === "failed"}
+      />
     </section>
   );
 }

@@ -124,52 +124,58 @@ function BuyForm({ sale, round }: { sale: Sale; round: "private" | "public" }) {
         </div>
       </dl>
 
-      <label htmlFor="amount">You pay, in USDC</label>
-      <div className="amount">
-        <input
-          id="amount"
-          inputMode="decimal"
-          autoComplete="off"
-          placeholder="0"
-          value={text}
-          disabled={tx.busy}
-          aria-invalid={problem ? true : undefined}
-          aria-describedby="amount-help"
-          onChange={(e) => {
-            setText(e.target.value);
-            tx.reset();
-          }}
-        />
-        <button
-          type="button"
-          className="plain"
-          disabled={tx.busy}
-          onClick={() => setText(formatUnits(max, 6))}
-        >
-          Use maximum
-        </button>
-      </div>
-      <p id="amount-help" className={problem ? "problem" : "receive"} aria-live="polite">
-        {problem ??
-          (amount
-            ? `You get ${htd((amount * 10n ** 18n) / unitPrice)} HTD, released over ${terms.vesting / 86_400n} days.`
-            : "You get HTD, released over time once the sale succeeds.")}
-      </p>
+      {left === 0n ? (
+        <p>{overBuyerCap(left)}</p>
+      ) : (
+        <>
+          <label htmlFor="amount">You pay, in USDC</label>
+          <div className="amount">
+            <input
+              id="amount"
+              inputMode="decimal"
+              autoComplete="off"
+              placeholder="0"
+              value={text}
+              disabled={tx.busy}
+              aria-invalid={problem ? true : undefined}
+              aria-describedby="amount-help"
+              onChange={(e) => {
+                setText(e.target.value);
+                tx.reset();
+              }}
+            />
+            <button
+              type="button"
+              className="plain"
+              disabled={tx.busy}
+              onClick={() => setText(formatUnits(max, 6))}
+            >
+              Use maximum
+            </button>
+          </div>
+          <p id="amount-help" className={problem ? "problem" : "receive"} aria-live="polite">
+            {problem ??
+              (amount
+                ? `You get ${htd((amount * 10n ** 18n) / unitPrice)} HTD, released over ${terms.vesting / 86_400n} days.`
+                : "You get HTD, released over time once the sale succeeds.")}
+          </p>
 
-      {referral.note && <p className="referral-note">{referral.note}</p>}
+          {referral.note && <p className="referral-note">{referral.note}</p>}
 
-      <button type="submit" disabled={tx.busy || paused}>
-        {paused ? "Buying is paused" : tx.busy ? "Working…" : "Buy HTD"}
-      </button>
-      <label className="check">
-        <input
-          type="checkbox"
-          checked={separateApproval}
-          disabled={tx.busy}
-          onChange={(e) => setSeparateApproval(e.target.checked)}
-        />
-        Approve USDC in its own transaction instead of with a signature
-      </label>
+          <button type="submit" disabled={tx.busy || paused}>
+            {paused ? "Buying is paused" : tx.busy ? "Working…" : "Buy HTD"}
+          </button>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={separateApproval}
+              disabled={tx.busy}
+              onChange={(e) => setSeparateApproval(e.target.checked)}
+            />
+            Approve USDC in its own transaction instead of with a signature
+          </label>
+        </>
+      )}
       <TxStatus state={tx.state} />
     </form>
   );

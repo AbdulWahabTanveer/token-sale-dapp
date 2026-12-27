@@ -5,6 +5,7 @@ import { useConnection, useReadContracts } from "wagmi";
 import { erc20Abi, saleAbi } from "@/abi";
 import { useDeployment } from "@/lib/deployment";
 import { htd, price, short, usdc, when } from "@/lib/format";
+import { isOver } from "@/lib/phase";
 import { type Sale, useSale } from "@/lib/useSale";
 import { useTx } from "@/lib/useTx";
 import { NetworkGate } from "./NetworkGate";
@@ -44,6 +45,7 @@ export function Admin() {
 
 function Controls({ sale, owner }: { sale: Sale; owner: `0x${string}` }) {
   const { terms, phase, paused } = sale;
+  const over = isOver(phase);
   const { chainId, sale: address, token, usdc: usdcAddress } = useDeployment();
   const tx = useTx();
   const contract = { address, abi: saleAbi } as const;
@@ -66,7 +68,7 @@ function Controls({ sale, owner }: { sale: Sale; owner: `0x${string}` }) {
     <>
       <p className="state">
         {phases[phase]}
-        {paused && ", buying paused"}
+        {paused && !over && ", buying paused"}
       </p>
       <div className="scroll" tabIndex={0} role="region" aria-label="Rounds">
         <table>
@@ -133,7 +135,7 @@ function Controls({ sale, owner }: { sale: Sale; owner: `0x${string}` }) {
         <button
           type="button"
           className="plain"
-          disabled={tx.busy}
+          disabled={tx.busy || over}
           onClick={() =>
             tx.run(() =>
               paused
