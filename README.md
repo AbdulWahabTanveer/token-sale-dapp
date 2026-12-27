@@ -5,7 +5,7 @@
 
 A two-round token sale, from the contract to the wallet screen. Buyers pay in USDC. If the sale reaches its soft cap they claim tokens over a year; if it doesn't, they take back exactly what they paid.
 
-This is a demo. Halftide, the tide gauge network it sells tokens for, is fictional. The contracts haven't been audited and aren't deployed on any public network.
+This is a personal project. Halftide, the tide gauge network it sells tokens for, is fictional. The contracts haven't been audited and aren't deployed on any public network.
 
 ![The private round, 2,400 USDC short of its soft cap](docs/screenshots/desktop-private-round.png)
 
